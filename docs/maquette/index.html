@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Masar / مسار — maquette</title>
+<style>
+:root{--fond:#f4f7fb;--carte:#fff;--texte:#112a43;--doux:#566b81;--trait:#dbe3ed;--bleu:#0673b5;--nuit:#112a43;--teinte:#e6f1fa;--ok:#14713a;--alerte:#94560a;--non:#ae2a22}
+[data-theme=dark]{--fond:#0b1725;--carte:#122336;--texte:#e8f0f8;--doux:#9db1c6;--trait:#264058;--bleu:#4bb2ee;--nuit:#07111c;--teinte:#173451;--ok:#5fce8b;--alerte:#f0b357;--non:#ff8c82}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--fond);color:var(--texte)}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:var(--carte);border-bottom:1px solid var(--trait)}
+header select{max-width:112px}
+header img{width:40px;height:40px;border-radius:8px;background:#fff}
+header strong{font-size:18px;margin-inline-end:auto}
+.b,header select{border:1px solid var(--trait);background:var(--carte);border-radius:8px;padding:6px 8px;cursor:pointer}
+.b.p{background:var(--bleu);border-color:var(--bleu);color:#fff}
+[data-theme=dark] .b.p{color:#07111c}
+.avis{padding:6px 16px;background:var(--teinte);font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 16px}
+nav button{white-space:nowrap;border:0;background:none;padding:6px 12px;border-radius:20px;cursor:pointer;color:var(--doux)}
+nav button[aria-current=page]{background:var(--teinte);color:var(--texte);font-weight:600}
+main{max-width:1040px;margin:0 auto;padding:8px 16px 32px}
+h1{font-size:22px;margin:8px 0 12px}h2{font-size:16px;margin-bottom:8px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));margin-bottom:12px}
+.g.k{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.c{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:14px;min-width:0}
+.k b{display:block;font-size:28px}.d{color:var(--doux);font-size:13px}
+.l{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--trait)}
+.l:first-of-type{border-top:0}.l>div{min-width:0}
+.e{font-size:12px;font-weight:600;white-space:nowrap;padding:2px 9px;border-radius:12px;border:1px solid currentColor}
+.ok{color:var(--ok)}.al{color:var(--alerte)}.no{color:var(--non)}
+progress{width:100%;height:8px;accent-color:var(--bleu)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input.b{flex:1;min-width:0;cursor:text}
+.plan{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));gap:4px;font-size:12px}
+.plan>div{padding:6px;border-radius:6px;min-height:46px;overflow-wrap:anywhere}
+.plan .h{color:var(--doux);min-height:0}.plan .r{background:var(--teinte);border-inline-start:3px solid var(--bleu)}
+.plan .x{border:1px dashed var(--trait);color:var(--doux)}
+.etroit{max-width:400px;margin:0 auto}.etroit>.c{margin-bottom:12px}
+.logo{display:block;width:150px;height:150px;margin:0 auto;border-radius:16px;background:#fff}
+input.champ{width:100%;margin-bottom:8px}
+.qr{width:120px;height:120px;margin:8px auto;border:8px solid #fff;background:repeating-conic-gradient(#112a43 0 25%,#fff 0 50%) 0/24px 24px}
+a{color:var(--bleu)}
+footer{display:flex;justify-content:flex-end;padding:12px 16px;font-size:13px;color:var(--doux)}
+</style>
+</head>
+<body>
+<header><img id="ml" alt="Masar" src="data:image/webp;base64,UklGRg4XAABXRUJQVlA4IAIXAACwYACdASpAAUABPj0ejUUiIaEQ/CyUIAPEsrdwu1iIzP7Cq2nufNttn+Z/H/sz6vetfLR5h/3H21/M/+q+oL9PewB+rn+k6g3mA/Xv9pfeO/339V9mn979Qb+gf5f/2+uN7FvoIfuT6b37Z/Cj/X/93+4/wG/rt/3NZX8bf0T8M/Ab+7/079iPP3xOeN/ZD93/fiyb9fup38V+xn33+x/tl+UPyH3p/F7+5/Ir4Avxn+Z/3H8h/yP9w/YV67/oPQC9jPqP+i/L3+q+nj/L+g/2U9gD+X/0f/L/nDzRfpXsAf0n+3f9X++/lj9Lv8b/1/8l+ZXtE/OP8B/z/8X/n/kI/lX9Y/3H91/eP9///t943sA/b72Uf2zEj9Wfqz9Wfqz9Wfqz9Wfqz9Wfqz9Wfqz9Wfqz9Wfqz9Wfqz9Wfqz9Wfqyyr2SXfUmHjJ6gVYXuC9wXtILldtbkF0HFHNiu5ZdDiM2mVPEJSeexAPQuLK/TdoPlDi7su+uEV/8kKbeu/grCCs4ZftNG38PYgHoXFlD0+jfZMnOmVuclf5MDgtrfTX8//ug5u5N8UwVQWhZYXuC9wVStZAFHTNbK9fNovbAFV/qc3y92zXi/Vn6s+EBku+W91jQCkW4XSVh+EaGhxG3BWsb6mRov2IucIgHoXFlF8unxGsAdZZwYZOHxiVjLNS0Pqz9WfnlGfVJjEp0Emwov46hxWI3WZKqDIEHZ1SQXk6ieUKqqBZP2PdupJpf1Sk3eL9V4In4vhQvKuiyTWWDalOu/k/CfvEWs4HPM/woKYTml8rv7AmLcPD/nS2r5/fsSxuZ4WSj6eNlcp4iXl57RxFpvfk9C4sTKLuagRDWlKtK271NN8b0Fjv+z8EwVYNOhNLVaqdRywR9l9/3rYJiXvdL9Wfqz89fDzVdtr6AhYbxvDMdMEWCqynODoZvHvcuRkaPfH3J6FxZYXg46k0WsWFrpe5iOxf6pevpVyrPTEwT3QqPuma/Vn6s/Vn6s/Vn6s/Vn6s/Vn6s/Vn6s/Vn6s/Vn6s/Vn6s/VnuAAD+/+yxAAAAAOvzx/zyV9fU9W4lg+gfOwP2jmiTq2o4dIwxCyOkufdpk7y6zWjbjJ0MW0imz+6qE6nMYoA5wCskLjxfYJHBtb7ZpOU1S8fn+Gu053JwrhR3BOcYXuAt404GH9ElXaZC7jiiBpsE/GjpbdRZ2nd8YWFNgb3tadWkDWgNBFCzsD2whuMeOXBuLvsW5L1KqSyA+TOEcRqCrcKU4QaUEoj1pYjemeA1WmWydrdR+aDFn0dtnuphVqUyaFg5/MWlp2AT5WO9r6Q5Zi1plHI4n++P9HXeaLJyBJccA5zvJEj9dviiN/MufbibJ559EUrIuorGIPv86Jz8vt2NItRgJzxwRNWN3XQPdbIi0xcd//fsS2LGCg2KSp0dt0BvCATae+lNvCaniN5izD08HL9wjiwgk4sq1v1JPQgJANu8XGBJfph9sBphHOSAzSHSVXXBLN1Tz/ftmO4JsN1Uhrwf/MxTcQLTj1qbffdBPjR/ui+7TUgwpxvWHDgaZZn+Lq+QHvvKeqKOiY85oMHrD0nnvjA0cIG+NdGZRoxdssJSMSkegjuYP/5cbP/thHDfWv6vBAmoVrMlur2jAZAMkaGN1E25INPmqgx5hPtKPFL3UkrcExKvmizMEZQ61auYI65ySce/k7pknNlxjaYU3nOXVCt2UFa4TH7b7xsyA4SLmRpX1nCdcnnv0JQG51ZnPB9yZbRoQAkZ5y+g22BTP/DeXUF8KXyPSzhVDTzdiLEECp1FhnGZEkoKOPBjDjc+D/VtfhjsSzYP8wP55oAZGEtf0YCgwLFM9aE7s4hnLPMiD/sWwFc7vHaknMXEvtUZEUH48mSSy0/7VL5Mg9SwHOh3X4HGHiCL9/WCWuuglXYMLKEaC4j3bCS3NXkT8ZC0pAGPq8N1Fp6rH+4wXZdhwtUUmP7Wb2gFwNTO6MgnPXXXamY3kzcgleF1l1mp4u2GrtD8R+wwr2KJ/mR3QW50rRVyXCj64U3R7VpQPwy0WNcGQP6sbeYAHF2nF/xEWNagpzzXbNPxRZbyb/ySrXsemQ36YZukHhuKAVq3rbvQjBIoyzKfBUy8GHq9JnbSBZrU1Ufec6pdmO7xW/PS9V1TRrUIDaENwHfhrwabC1+dfEX4tfo8icJmb1iTc1kPyKNZt5/Fz7/Smc5xwgF21PmjWgoTLSknvYfsGCW8Ux1AkGKub56I7dko47ym1RQNGh/Udd8K7S/1mA04MZ2vfM4yTSgwo3hwccekSUTuO4bpk6AaWIZLiZzwl8mgucRBzxAkQ5IBb07bxgFMLTARjRogZ5rLdUS+lz7F5mdI2han8tdNLKALD4NBzPlK8wA3dtgjf9BTEQPEAiiif1uF14W38kObbo9R5aMGJKb5qk8D508OlbFYtyPEt3+tZhd9epwlyjhnDjLFweEwouDkmIdiYhKSwPu9L0TYGpISbQShwLD/4lOK/IGv9Nm7q9M16zA2Y3/LVUr/d8HU0+v/7pZQXhEdqDSwn84rL2VeQrG3Afd2i7cH2/a5Q+8HYZc7UKhoeTUTKHGWs9oB+zv2JSh/010e7NmeTGZWS3BDbEH3eXvvv6duYjlerbPsk4Li7JiVh3SzTMKphz6Z8vUwmdI89IXWBWytwc91YF1pSRjrhsxzX6ZYNsm0kLkPMA78Zc8jIyeLK3+yeFoOfmMdQst+neAhD+WKeHOB1P/EvDT2hU5GTeP3VltKAAYVuHgpS/TQA2l/aGv/CmNdK1iIq4d87Dad+wl8zcFLpE+H4vKUwyq6qlYvhX8NjyDK5fJkWXmA2eardSDSQAj69dxuLReQbvqF/9BxXRur8A/+IMLtpVP1r/fy0oT9/vu/iX81yyLwCGWA0CqQcaslq/5m2QprCzQ+vF5ZNf50YNHV/QePVApgNrfx8kB6rbv6ULBBPyo4S5Zl82dHBzs8uijLsY+zgcRhjYFnghD/uaML6GhaccMFojKEMvvTK0xp6ojpa1xupsz27C6K3jNJWnPzAgw2ssx/iYBmAAHpk++bMC+tZU8mT3lNvN5R8BGeTkU7jten+j6o/shspbeTYesAIU2+314BmpFPhXjhvK+hTxPBo+8Stirr/5xruQZ/AEpoZsPB2MTxaiYlzI6dvZG84FG0SDisxeMcaS+Z42nNwUBGQyJCA3nhW7CTGRlyc7UL7c9hEwhVDsjwHHDdTt7ld5TjVetAV6NZP8KKqo23fy7B9lIFTRC3e+JS//24jTzBLMu8ejyl95sH3R3TvAmCKm8v3ZEHznlP3zHrYNtyl9VhercJVeDjhBvHXfb21tWTRwWQcD0zvXbl1CzirnLjnNpauL1qhMbUzsEdrIrkanVWGcgrDm6wu1Q8vaIrSgIPw1e5kxtrxfl7NIofDN77qUnsUs+En4HNyvz+WZ/pSKEDHQy76Dqmw6yDJnA/DE+ofuMkNyC6xJc1MqoeSZL71Jf9ysHzL3H0+N8gqDmae1vkyMtZIkhHnxDfTS1N8AAyAYqDqH5TUoS9U+gkLAUzrlqvgj3VnwckfwWeoOW4vnI6BNhwozLw5aXEHeIjJeKqnM45GbG5iVuxhKTZPUeD1KjASg82qPb60GuBxE0dMR2BVyNX5HpEMKwzIwFschFo3FnaTFvs++xNjdRWwiQiZCvpRsT71MmprzYnI3VUQmKRWvO16yHuTBGEgbRDCc6XU9b7fS6SeAdwpDcy2Bd/4EAY+hP6pNz/vfohqKN3k0dX6loYobCKI0up/pzqaq8CFXTivq55hU4lXtO6wwZmLcW+u4Pwkq22IEJxnht4WhUeGjD4QufxkTL5YNFeMKdctEgPT/1AqXEehXb+Tnh7t+/eVbhv511cz8SItu8uewzMNhrNThc2zNKtcsyylqEflte4YnkL0yJ/yleSXTH8f+iKIpC5ZTR/FTrzx8WVECz7A/CpE/Ka9m7tJ8H/fj3/4H6gGGTaE9kkK/HfOMPtJbdSmTzMguZhli0bqheGIdF5lyxsT6ywB//S6hvjnr07s/Epk/iVMjHUSLN/GiobBwnpN/mbnjLlKzuOUfHV0gBzPx18xo6lNotleGqRSIZOwD/3ABBgu+f+Y6h2qSwbFXHFGGU2SPI9LX1lmeAI/gcsCeRSHd+613BlOflMl34ZnOyK3EHLmk+TWkSX4mvlBnel6IuCkcA4vhYdNXsIkEgaN+9oGfkCeOrNccdrQQIys73ljmLCnC/U3FcK8wNswlApy33Jk+VS4EBYJkwhgw9hKFRHhElSr2HfQS2jDQJeEmK6v863bLgLp2QqFmLWxFwFpeeN34qs+xl94XQHmLh56DeCfYKCIyjNNDfEO3o0eiaVF16TCAVCTsPBwu3xtb5V2WvyumOyUYM8OyaLu7/Grqmikf9KhFov4aqXwKvTp1Jxl7nlSQ9rBs/GHcnvLEFRR2nVMS4wdBvn83He08lX0MWN1mkuFUOilhHz634XLXMD0Wo9ux1m/R9WWps/Om4f7Gyf3vBJRmTBFNgUb+TrLKRCTPT0i5Colsz+vPNpn5oCldfVZ7pHYCwM74/O3u72lQSiyl8l28C+wbnf2l9lKsOLEDmROhc0xFPov/wZtg5fr4eDhXmH/kGxtYRIreqeoPipFS1xm83Qx1jbXZnAlpU5PIKbhS3fYMxhPWlqWXN9PgGwCcmTi99nMUy4Jim/8QglCzKmK00gAVBxAq3cVcsyg9vUrBX+iaCm69X/Nuz3Q76RcrEB76r2s+2R5k6xpK1LXdnedoLFvMOHQ03hqDBaTVx5806HePgVA/HrTLPIBFFZ7PJUu9NzslLGMT/yU42yC2AZOgI4NjFWH81KRvHh/KdoJlWRgxvvu7GjLwt2VifvIu0oZh1TldrSqZdQI6rLqYEz9MR0NtPnlQ6Syn1SPatCBP2RX7MRcynN6rybjXuPWtPtU7CPXS2N6PlXgLRwimVAW9sJKp149JslfiOOavaCsOJaOOVhFqXphPp6A/5EYnhGFti5NWoDGO8ee1eEcBmZXCy9Nj0Rlz5i9M+dpXyuU8n10sEmVJ5K/Gxb6dsbNkFWvgk+x6y9IIpkX7m3kvngltG3Gf06wLJOxxdjQxZvgCvuY5ZYQRtEs96l0i+MuhbEvVhO0jgwHjQHuD4kLnroqdRdSgi+bpP5YtL0LIZrhrVdhdhpGddmF4gowbp10UnCUJWZIwhsO5o7gKtAeq6YDlzoO1CZJoIltgvMnXAOFuK3c5hvMURt1V2QwOMDn9WlGkO89XxLBWDleq3nZ6rFLiZ47hY4Jh8qCfh6osYS75s4b3RkNsBSa0kUsRKp/lI5JNGY74bh94DVBWE9wYcDStJ3wY58aY02Crti5+tHAlYukWnA37TAg0+NRyy/8mvJGPYlZz9SMXTMshmdBfh6M81Nfki2B11jdfvDGDiz3B2kSsSzeWINejVW8yOPhEf2GpLKqc9BhejXscdG+12JbOPbxX+CyPnXQPHLudAhOBZSnaFk3GrCWLhhKM0Dp6+XcHw3dlFfmnN8In6EDAlRMfTX3NMYGZtQ4C/lThTRGIK6CdrXVWcuJPTvZLeO4FFdPauk8kPmB4ukytXEVIi+VLZSMgWAEl2UIL+0hbICfdyRUg+/ZyLCe6e/qsUKjmxwtXLfXfO1Oat/L7gBMYJaf+WoMeevzxW/vecGhIkGDEq6xNn9TYR6Yz05bDFrD6OLxQGNgzoYtxPWvCsluJSylE0W4t2xsD/HRIi8cGIXoxk2OzWnxEjDjNq7Ogish4SaKoInlSEpDYV7E2ULMTGSL1SvqGJYfSc9lEwZ/SLefbwi2Uo09qVbr1TqwpTL/r0aKNwuqKjFei/twdi95l6iCR/kfapHSseEwQkOILHzB6KG0m7f1rHVkpaPeBmy18evOBq27dQUvAlHhdPJXu6wsYcB+/ArGxRfECp1SszRWuGyeKtzlX/0TIzY1xS3Hu83IXpxRHsDRQhbl7vzoW9XDFSvDrV4P4VvpxHmsAzLdoPhaJcAYJjeP74DJN2CoNuyGkSAu3vdK34SaijRiEjy+zI1nh+OLSkgkbzmD2cr/40OJgQgNvWMk51oT//ZiLmWVdmSGGhByqxIkiTxJk26/dwwBKtFwhF5KZOYW7pQqZvmfZ/0PIKJDEKFaOiVv9BnfS15dw70UgzblShX/UO6leGakPIPzNB2SxU07QQBDi1r1rn+cYWVWXcdIoXjqHXZbGZGg25jm19Jvm7HlfUtXk5Adk2avZSJzvUAlOQqK8Zu6/ZB06/BUEk+jCbf+p0NBPvfUvLeZjrOuXYGysdcDBKZLmo1BPy6thxAWeiCWAPrgWwugjwu+Aw09Nrdi/iIDzJpQepLiHjOl+B+k1vtQpWg40FLyFPy6Y2qz7h/o69itwN0VT9ZRymoVu3VWsguZDJ+T+nPKwtBrf7bF/Nbo75TqxSA/DW9hGMwfbZz9DDZceCLLlhIXrpQZbxda5Tpsi1r6udiNdrceFkmpKMP65cgfDaeICdenbDsjLwRlaGSOyd3vwVzZ0LYZ35fM0yNLxZa9GsIcsBcj1jGK/DQFi9ADn7T1PATimFSYrm5kZ83OimYk4+BpeY8koxPMj2+mMtHYZM2p0tbcdtoPXmySt1j2IcCIqi5H4V5NdtYqYtBULjLrUpq4KITdgXFSW1WfXjU1oQHRRZ/GiwO8fvTGumTU+pqWPYX0C4oFEl9XuQScXR05HKwzmzIpT8zi1g7qaaE3QAC3fVQLqKpd/7DqTtwWkkeQ++qEls/PY+58t/ONCH5urTL71p4JZeJF9CAoGzXG4cacTmD//lZGNg79fQfjpJKJjsyc/8AefyTP/xODTwR5bBfqqli5d60kAbgaxCnKi3BBgSipxt/XfAeJCv0hU8uCUeXuPFX/4NfTMdEU0CAXlpX2ERKufNEEeKz8Ruf+wF9BCGtzVAirbN7CHUbyEdHPl2bDfIcB9ny1yWgaO16+7b11vseSb7N/3Qzv0yk5NWj2BDJtRMcxck3OAfmGFsdCtUs68xUyihHB+/7ubNiMVKKugQyJi6XA9o62XPeos0Z7YK3ynTzWNzu4L5Y4F40NH+e+G7+mMKvwkbVD+xUdZcmDXbdP2l7Gg+ScMjwgu8DMZW6HLqBdoPaSiquACjqPu1+mUrn9heBzHQrFEKfrKo/dDNN1WNlolsn9mye7pp2FyaySpbwaIJygVWKEC4yivQKXJ3lEvnrAF++VV7OkQTlElsPC1IC+ZV/L8xkiHwl5vzezJZ6TZV8cIAoZ5Fbt1yZD31z1cM7besibt2Vipu06Qo4OZlQCplN4rA8r+GQ9xoLlXJDjY9QQdeeWADCH2ZOEAC7tS88Gv3P4RGFhlxJwjcK9WF2vNlI9LLjaQBk0dfmOuCueyaeV6qqeYT+rnkbp19C7m6YD8q2qD23c8q2UGqKmIafvwpX1BmH7e/MCvKlF2k/8uLwwQThkdXLfMFRhCDSiDn/Lc9VBGIMwoCHAfLqZcXLKw1Q9wt38crG+zyyJ6AX1usSQ4Vq72sI+Xcm2GzzaylDIDUzgnSQ/DvtRwa5A2cB9Te/xXutZMoQdNoYxv03DTSyDh8wcgbOlH5mzMAPjQke6o6AnzEtCU0T3PJwAij1iK7EIcW8Nf/liccrFBgsVgd+/SECwvQ119JccbCSwiNdgSYrs1dD2zooy5Kenq/zYJBfPGoXx59W+KGOhuSc+q+wsFnMg3rV3i/pMky6FRpX8kyMRlq2CmvAjm8t1O/YN/l1XuKBUa6nkJ7xKU6YfndpNA7XwlBd4NRBKUgc/HcJZfdwV0N1zz57o5e7uEY2AQrgno1j7VAAAAAAAAAA"><strong id="nom"></strong>
+<select id="profil" aria-label="Profil"></select><select id="langue" aria-label="Langue"><option value="0">Français</option><option value="1">English</option><option value="2">العربية</option></select><button class="b" id="theme" aria-label="Thème">◐</button></header>
+<div class="avis" id="avis"></div>
+<nav id="nav"></nav>
+<main id="vue"></main>
+<footer><span><a href="https://jawladev.com/">JawlaDev</a></span></footer>
+<script>
+let L=0,profil='gerant',ecran='bord';
+const $=id=>document.getElementById(id), T=(fr,en,ar)=>[fr,en,ar][L];
+const e=(c,t)=>`<span class="e ${c}">${t}</span>`;
+const li=(a,b,fin='')=>`<div class="l"><div>${a}<div class="d">${b}</div></div>${fin}</div>`;
+const carte=(t,h)=>`<section class="c"><h2>${t}</h2>${h}</section>`;
+const btn=(t,p)=>`<button class="b ${p?'p':''}">${t}</button>`;
+const DA=()=>T('00 000 DA','00,000 DZD','00 000 دج');
+const A=()=>T('Candidat A','Candidate A','المترشح أ'),B=()=>T('Candidat B','Candidate B','المترشح ب'),C=()=>T('Candidat C','Candidate C','المترشح ج');
+const M1=()=>T('Moniteur 1','Instructor 1','المدرب 1'),M2=()=>T('Moniteur 2','Instructor 2','المدرب 2'),V1=()=>T('Véhicule 1','Vehicle 1','المركبة 1'),V2=()=>T('Véhicule 2','Vehicle 2','المركبة 2');
+const code=()=>T('Code','Theory test','قانون المرور'),cren=()=>T('Créneau','Manoeuvres','المناورات'),cond=()=>T('Conduite','Road test','السياقة');
+const permis=()=>T('Permis B','Licence B','رخصة صنف ب');
+const paye=()=>e('ok',T('Payé','Paid','مدفوع')),retard=()=>e('no',T('En retard','Overdue','متأخر')),avenir=()=>e('al',T('À venir','Upcoming','قادم'));
+
+const ecrans={
+bord:{n:()=>T('Tableau de bord','Dashboard','لوحة المتابعة'),p:['gerant','secretaire'],h:()=>`
+<div class="g k">${[[6,T("Leçons aujourd'hui",'Lessons today','دروس اليوم')],[4,T('Examens à venir','Upcoming exams','امتحانات قادمة')],[3,T('Échéances en retard','Overdue instalments','أقساط متأخرة')],[2,T('Dossiers incomplets','Incomplete files','ملفات ناقصة')]].map(([v,t])=>`<div class="c"><b>${v}</b><span class="d">${t}</span></div>`).join('')}</div>
+<div class="g">${carte(T("Aujourd'hui",'Today','اليوم'),li(`09:00 · ${A()}`,`${M1()} · ${V1()}`)+li(`10:00 · ${B()}`,`${M2()} · ${V2()}`)+li(`17:00 · ${T('Cours de code','Theory class','درس قانون المرور')}`,T('Groupe 1 · Salle 1','Group 1 · Room 1','الفوج 1 · القاعة 1')))}
+${carte(T('À traiter','To do','للمعالجة'),li(B(),T('Échéance 2 non réglée','Instalment 2 unpaid','القسط 2 غير مدفوع'),retard())+li(C(),T('Certificat médical manquant','Medical certificate missing','الشهادة الطبية مفقودة'),e('al',T('Dossier','File','الملف')))+li(V2(),T('Visite technique à renouveler','Technical inspection due','المراقبة التقنية على وشك الانتهاء'),e('al',T('Véhicule','Vehicle','المركبة'))))}</div>`},
+candidats:{n:()=>T('Candidats','Candidates','المترشحون'),p:['gerant','secretaire'],h:()=>`
+<div class="row"><input class="b" placeholder="${T('Rechercher…','Search…','بحث…')}">${btn(T('Importer (CSV)','Import (CSV)','استيراد (CSV)'))}${btn(T('Nouveau candidat','New candidate','مترشح جديد'),1)}</div>
+<section class="c">${li(`<a href="#fiche">${A()}</a>`,`${permis()} · ${cond()}`,e('ok',T('À jour','Up to date','محيّن')))+li(`<a href="#fiche">${B()}</a>`,`${permis()} · ${cren()}`,retard())+li(`<a href="#fiche">${C()}</a>`,`${permis()} · ${code()}`,e('al',T('Incomplet','Incomplete','ناقص')))}</section>`},
+fiche:{n:()=>T('Fiche candidat','Candidate file','ملف المترشح'),p:['gerant','secretaire'],h:()=>`
+<p class="d">${permis()} · ${T('inscrit le 01/10','enrolled on 01/10','مسجل في 01/10')}</p>
+<div class="g">${carte(T('Progression','Progress','التقدم'),`${code()} — <bdi dir="ltr">18/25 h</bdi><progress value="18" max="25"></progress>${cond()} — <bdi dir="ltr">9/30 h</bdi><progress value="9" max="30"></progress><p class="d">${T("Volumes d'heures d'exemple, à confirmer.",'Sample hours, to be confirmed.','ساعات على سبيل المثال، في انتظار التأكيد.')}</p>`)}
+${carte(T('Dossier','Documents','الوثائق'),li(T("Pièce d'identité",'Identity document','وثيقة الهوية'),'',e('ok',T('Fournie','Provided','مقدمة')))+li(T('Certificat médical','Medical certificate','الشهادة الطبية'),'',e('no',T('Manquant','Missing','مفقودة')))+li(T('Photos','Photos','الصور'),'',e('ok',T('Fournies','Provided','مقدمة'))))}
+${carte(T('Paiements','Payments','المدفوعات'),li(T('Tranche 1','Instalment 1','القسط 1'),DA(),paye())+li(T('Tranche 2','Instalment 2','القسط 2'),DA(),retard())+li(T('Tranche 3','Instalment 3','القسط 3'),DA(),avenir()))}
+${carte(T('Accès candidat','Candidate access','وصول المترشح'),`<div class="qr" role="img" aria-label="QR"></div><div class="row">${btn(T('Envoyer le lien','Send the link','إرسال الرابط'),1)}${btn(T('Révoquer','Revoke','إلغاء الرابط'))}</div>`)}</div>`},
+planning:{n:()=>T('Planning','Schedule','البرنامج'),p:['gerant','secretaire'],h:()=>`
+<div class="row">${btn(T('Jour','Day','يوم'),1)}${btn(T('Semaine','Week','أسبوع'))}${btn(T('Par véhicule','By vehicle','حسب المركبة'))}${btn(T('Nouvelle leçon','New lesson','درس جديد'))}</div>
+<section class="c"><div class="plan"><div class="h"></div><div class="h">${M1()}</div><div class="h">${M2()}</div><div class="h">${T('Salle 1','Room 1','القاعة 1')}</div>
+<div class="h">09:00</div><div class="r">${A()}<br>${V1()}</div><div class="x">${T('Libre','Free','شاغر')}</div><div class="x"></div>
+<div class="h">10:00</div><div class="x">${T('Libre','Free','شاغر')}</div><div class="r">${B()}<br>${V2()}</div><div class="x"></div>
+<div class="h">17:00</div><div class="x"></div><div class="x"></div><div class="r">${code()}<br>${T('Groupe 1','Group 1','الفوج 1')}</div></div></section>
+<p class="c al" style="margin-top:12px">⚠ ${T('Conflit refusé : le véhicule 1 est déjà réservé à 09:00.','Conflict refused: vehicle 1 is already booked at 09:00.','تعارض مرفوض: المركبة 1 محجوزة على الساعة 09:00.')}</p>`},
+examens:{n:()=>T('Examens','Exams','الامتحانات'),p:['gerant','secretaire'],h:()=>`
+<div class="row">${btn(T('Nouvelle session','New session','دورة جديدة'),1)}${btn(T('Imprimer les convocations','Print notices','طباعة الاستدعاءات'))}</div>
+<div class="g">${carte(`${code()} · 14/01`,li(C(),T('1re tentative','1st attempt','المحاولة 1'),avenir()))}${carte(`${cren()} · 20/12`,li(B(),T('2e tentative','2nd attempt','المحاولة 2'),e('no',T('Ajourné','Failed','مؤجل'))))}${carte(`${cond()} · 20/12`,li(A(),T('1re tentative','1st attempt','المحاولة 1'),e('ok',T('Admis','Passed','ناجح'))))}</div>`},
+paiements:{n:()=>T('Paiements','Payments','المدفوعات'),p:['gerant','secretaire'],h:()=>`
+<div class="g k"><div class="c"><b>${DA()}</b><span class="d">${T('Caisse du jour',"Today's takings",'صندوق اليوم')}</span></div><div class="c"><b>${DA()}</b><span class="d">${T('Reste à encaisser','Outstanding','المبلغ المتبقي')}</span></div></div>
+<div class="row">${btn(T('Encaisser','Record payment','تسجيل دفعة'),1)}${btn(T('Exporter','Export','تصدير'))}</div>
+<section class="c">${li(`${T('Reçu','Receipt','وصل')} 0012 · ${A()}`,`${DA()} · ${T('Espèces','Cash','نقدا')}`,btn(T('Imprimer','Print','طباعة')))+li(`${T('Reçu','Receipt','وصل')} 0011 · ${C()}`,`${DA()} · CCP`,e('no',T('Annulé','Voided','ملغى')))+li(B(),`${DA()} · ${T('Tranche 2','Instalment 2','القسط 2')}`,retard())}</section>`},
+moyens:{n:()=>T('Moniteurs et véhicules','Instructors and vehicles','المدربون والمركبات'),p:['gerant'],h:()=>`
+<div class="g">${carte(T('Moniteurs','Instructors','المدربون'),li(M1(),permis(),e('ok',T('Disponible','Available','متاح')))+li(M2(),permis(),e('al',T('Congé le 28/12','Leave on 28/12','عطلة يوم 28/12'))))}
+${carte(T('Véhicules','Vehicles','المركبات'),li(V1(),T('Boîte manuelle · assurance à jour','Manual · insurance valid','ناقل يدوي · التأمين ساري'),e('ok',T('En service','In service','في الخدمة')))+li(V2(),T('Visite technique avant le 05/01','Inspection before 05/01','المراقبة التقنية قبل 05/01'),e('al',T('À prévoir','Due','مستحقة'))))}</div>`},
+rappels:{n:()=>T('Rappels','Reminders','التذكيرات'),p:['gerant','secretaire'],h:()=>`
+<section class="c">${[[A(),T('Leçon demain à 09:00','Lesson tomorrow at 09:00','درس غدا على الساعة 09:00')],[C(),T('Examen du code le 14/01','Theory test on 14/01','امتحان قانون المرور يوم 14/01')],[B(),T('Échéance en retard','Overdue instalment','قسط متأخر')]].map(([a,b])=>li(a,b,`<span class="row" style="margin:0">${btn('WhatsApp',1)}${btn(T('E-mail','Email','بريد'))}</span>`)).join('')}</section>`},
+reglages:{n:()=>T('Réglages','Settings','الإعدادات'),p:['gerant'],h:()=>`
+<section class="c">${[[T('Auto-école','Driving school','مدرسة السياقة'),T('Nom, logo, adresse','Name, logo, address','الاسم، الشعار، العنوان')],[T('Catégories et tarifs','Categories and fees','الأصناف والأسعار'),T('Saisis par le gérant','Entered by the manager','يدخلها المسير')],[T('Utilisateurs et rôles','Users and roles','المستخدمون والأدوار'),T('Gérant, secrétaire, moniteur','Manager, secretary, instructor','مسير، كاتب، مدرب')],[T('Modèles de messages','Message templates','نماذج الرسائل'),'FR · EN · AR'],[T('Sauvegarde','Backup','النسخ الاحتياطي'),T('Quotidienne','Daily','يومي')]].map(([a,b])=>li(a,b,btn(T('Modifier','Edit','تعديل')))).join('')}</section>`},
+moniteur:{n:()=>T('Mon planning','My schedule','برنامجي'),p:['moniteur'],h:()=>`
+<div class="etroit">${carte(`09:00 · ${A()}`,`<p class="d">${V1()} · ${cond()}</p><input class="b champ" placeholder="${T('Observation…','Note…','ملاحظة…')}"><div class="row" style="margin:0">${btn(T('Leçon faite','Done','تم الدرس'),1)}${btn(T('Absent','Absent','غائب'))}</div>`)}${carte(T('Ensuite','Next','التالي'),li(`11:00 · ${C()}`,V1()))}</div>`},
+candidat:{n:()=>T('Mon parcours','My progress','مساري'),p:['candidat'],h:()=>`
+<div class="etroit">${carte(T('Prochain rendez-vous','Next appointment','الموعد القادم'),li(T('Demain · 09:00','Tomorrow · 09:00','غدا · 09:00'),`${cond()} · ${M1()}`))}${carte(T('Mes épreuves','My tests','امتحاناتي'),li(code(),'',e('ok',T('Admis','Passed','ناجح')))+li(cren(),'',e('ok',T('Admis','Passed','ناجح')))+li(cond(),'14/01',avenir()))}${carte(T('Mon solde','My balance','رصيدي'),li(DA(),T('Prochaine échéance : 05/01','Next instalment: 05/01','القسط القادم: 05/01'),avenir()))}${carte(T('Pièce à fournir','Document to provide','وثيقة مطلوبة'),li(T('Certificat médical','Medical certificate','الشهادة الطبية'),''))}</div>`},
+connexion:{n:()=>T('Connexion','Sign in','تسجيل الدخول'),p:['visiteur'],h:()=>`
+<div class="etroit c"><img class="logo" alt="Masar مسار" src="${$('ml').src}"><input class="b champ" placeholder="${T('Identifiant','Username','اسم المستخدم')}"><input class="b champ" type="password" placeholder="${T('Mot de passe','Password','كلمة السر')}"><button class="b p champ">${T('Se connecter','Sign in','دخول')}</button><p class="d" style="text-align:center"><a href="https://jawladev.com/#masar/essai">${T('Pas encore client ? Essayer gratuitement','Not a customer yet? Try for free','لست زبونا بعد؟ جرّب مجانا')}</a></p></div>`}
+};
+const roles={gerant:['Gérant','Manager','المسير'],secretaire:['Secrétaire','Secretary','الكاتب'],moniteur:['Moniteur','Instructor','المدرب'],candidat:['Candidat','Candidate','المترشح'],visiteur:['Visiteur','Visitor','زائر']};
+
+function rendre(){
+  const h=document.documentElement;h.lang=['fr','en','ar'][L];h.dir=L===2?'rtl':'ltr';
+  const dispo=Object.keys(ecrans).filter(k=>ecrans[k].p.includes(profil));
+  if(!dispo.includes(ecran))ecran=dispo[0];
+  $('nom').textContent=T('Masar','Masar','مسار');
+  $('avis').textContent=T('Maquette statique — données fictives, boutons inactifs, montants non fixés.','Static mock-up — fictional data, inactive buttons, no amounts set.','نموذج ثابت — بيانات وهمية، الأزرار غير مفعلة، المبالغ غير محددة.');
+  $('profil').innerHTML=Object.entries(roles).map(([k,v])=>`<option value="${k}" ${k===profil?'selected':''}>${v[L]}</option>`).join('');
+  $('nav').innerHTML=dispo.map(k=>`<button data-e="${k}" ${k===ecran?'aria-current="page"':''}>${ecrans[k].n()}</button>`).join('');
+  $('vue').innerHTML=`<h1>${ecrans[ecran].n()}</h1>${ecrans[ecran].h()}`;
+}
+$('nav').onclick=ev=>{const k=ev.target.dataset.e;if(k){ecran=k;rendre()}};
+$('vue').onclick=ev=>{if(ev.target.closest('a[href="#fiche"]')){ev.preventDefault();ecran='fiche';rendre()}};
+$('profil').onchange=ev=>{profil=ev.target.value;rendre()};
+$('langue').onchange=ev=>{L=+ev.target.value;rendre()};
+$('theme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'};
+rendre();
+</script>
+</body>
+</html>
