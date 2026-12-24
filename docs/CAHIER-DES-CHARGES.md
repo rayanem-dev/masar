@@ -1,6 +1,6 @@
 # Cahier des charges de Masar / مسار — gestion d'auto-école
 
-Version du document : 0.1 (cadrage, sans code) — statut : **à valider par le propriétaire**.
+Version du document : 0.2 (cadrage, sans code) — statut : **à valider par le propriétaire**.
 Les points marqués **[À CONFIRMER]** sont des hypothèses métier à faire vérifier (réglementation, usages locaux). Aucun prix ni offre n'est fixé ici : ils sont saisis par le propriétaire.
 
 ## 1. Objet et périmètre
@@ -25,7 +25,7 @@ Cadre technique (imposé par `docs/NOUVELLE-APPLICATION.md`) : PHP / MySQL, `htt
 Catégories courantes à proposer en liste paramétrable par l'auto-école : A1/A (motos), B (voiture), C (poids lourd), D (transport de personnes), E (remorque) **[À CONFIRMER : liste officielle et volumes d'heures par catégorie]**. Chaque catégorie porte : nombre d'heures de code, nombre d'heures de conduite prévues, tarif (saisi par l'auto-école).
 
 ### 2.3 Dossier du candidat (pièces)
-Pièces habituelles **[À CONFIRMER]** : copie de la pièce d'identité, extrait de naissance, certificat médical, photos d'identité, groupe sanguin, éventuellement attestation de résidence. Chaque pièce : fournie / manquante / expirée, avec fichier joint (photo ou PDF) et date de validité. Alerte « dossier incomplet » avant la date de dépôt.
+Pièces habituelles **[À CONFIRMER]** : copie de la pièce d'identité, extrait de naissance, certificat médical, photos d'identité, groupe sanguin, éventuellement attestation de résidence. Chaque pièce : fournie / manquante / expirée, avec fichier joint (photo ou PDF) et date de validité. Alerte « dossier incomplet » avant la date de dépôt. Candidat mineur (motos notamment) : autorisation du tuteur et coordonnées de celui-ci **[À CONFIRMER : âges minimaux par catégorie]**.
 
 ### 2.4 Cours de code
 Séances collectives (salle, horaire, formateur, groupe de candidats), présence par séance, thèmes traités, historique de présence consultable par candidat. Suivi du niveau : notes aux tests blancs (saisie manuelle en v1).
@@ -37,10 +37,13 @@ Une leçon = un candidat + un moniteur + un véhicule + un créneau (durée par 
 Convocation par candidat : type (code / créneau / conduite), date, heure, lieu, numéro de passage, résultat (admis / ajourné / absent), nombre de tentatives. Une session d'examen regroupe plusieurs candidats. Un échec ouvre une nouvelle tentative (et d'éventuelles heures complémentaires à facturer). Rappel avant l'examen.
 
 ### 2.7 Paiements par tranches
-Prix de la formation saisi par l'auto-école ; échéancier en tranches (nombre, montants, dates) ; encaissement partiel, reçu numéroté (imprimable / PDF), solde restant, retard. Modes : espèces, virement, CCP / Baridimob, chèque **[À CONFIRMER]** — enregistrés manuellement. Heures supplémentaires et frais de nouvelle présentation facturables en plus. Monnaie : dinar algérien (DA).
+Prix de la formation saisi par l'auto-école ; échéancier en tranches (nombre, montants, dates) ; encaissement partiel, reçu numéroté (imprimable / PDF), solde restant, retard. Modes : espèces, virement, CCP / Baridimob, chèque **[À CONFIRMER]** — enregistrés manuellement. Heures supplémentaires et frais de nouvelle présentation facturables en plus. Monnaie : dinar algérien (DA). Un reçu n'est jamais supprimé ni son numéro réutilisé : il s'annule avec motif, et l'annulation est journalisée. Abandon ou transfert d'un candidat : solde arrêté et remboursement éventuel enregistré, selon les conditions de l'auto-école.
 
 ### 2.8 Rappels
 Rappels de leçon (la veille), de cours, d'examen (J-3 et J-1), d'échéance de paiement, de pièce manquante / expirée, d'entretien véhicule. Canaux : notification dans l'application, e-mail ; message prérédigé à envoyer par WhatsApp ou SMS depuis le téléphone de la secrétaire (lien `wa.me` — pas d'envoi automatique en v1, pas de service payant à inventer).
+
+### 2.9 Reprise de l'existant
+Une auto-école arrive avec des candidats en cours de formation : saisie ou import CSV des candidats, avec heures déjà faites, épreuves déjà réussies et solde restant dû.
 
 ## 3. Profils et droits
 
@@ -64,7 +67,7 @@ Un compte « éditeur » (console JawlaDev) est séparé et ne fait pas partie d
 - Cours de code : séances, groupes, feuille de présence.
 - Examens : sessions, convocations, saisie des résultats, nouvelle tentative.
 - Paiements : encaissements, reçus, échéances en retard, état de caisse du jour.
-- Moniteurs et véhicules : fiches, disponibilités, documents (assurance, visite technique, échéances).
+- Moniteurs et véhicules : fiches, disponibilités, documents (assurance, visite technique, autorisation d'enseigner du moniteur **[À CONFIRMER]**, échéances).
 - Rappels : file des rappels, modèles de messages FR / EN / AR.
 - Statistiques et exports (CSV / PDF).
 - Réglages : auto-école (nom, logo, adresse, téléphone), catégories et tarifs, durée des leçons, modèles de messages, utilisateurs et rôles, sauvegarde.
@@ -86,7 +89,9 @@ Toutes les tables ci-dessous sont propres au client (préfixe ou base dédiée s
 - `candidats` : id, nom, prénom (+ forme arabe), date de naissance, téléphone, e-mail, adresse, catégorie, statut (inscrit / code / conduite / examen / obtenu / abandon), date d'inscription, moniteur référent, jeton du lien / QR (hash, expiration), notes.
 - `pieces` : id, candidat, type, statut, date de validité, fichier.
 - `vehicules` : id, immatriculation, modèle, catégorie, boîte, actif, échéances (assurance, visite technique, vidange).
+- `moniteurs` : utilisateur, téléphone, catégories enseignées, échéance de l'autorisation d'enseigner.
 - `salles` (option) : id, nom.
+- `groupes` / `groupes_candidats` : groupe de code (nom, catégorie, période) et ses membres.
 - `disponibilites` : id, ressource (moniteur / véhicule), début, fin, motif (congé, panne…).
 - `seances_code` : id, date, début, fin, salle, formateur, thème, groupe.
 - `presences_code` : séance, candidat, présent / absent / excusé.
@@ -95,7 +100,8 @@ Toutes les tables ci-dessous sont propres au client (préfixe ou base dédiée s
 - `examens` : id, session, candidat, numéro de tentative, heure / numéro de passage, résultat, remarque.
 - `contrats` : id, candidat, catégorie, prix total (saisi), remise, date.
 - `echeances` : id, contrat, rang, montant, date prévue, statut.
-- `paiements` : id, contrat, échéance (option), montant, date, mode, numéro de reçu, utilisateur.
+- `frais` : id, contrat, type (heure supplémentaire / nouvelle présentation / autre), montant, date ; s'ajoute au solde.
+- `paiements` : id, contrat, échéance (option), montant (négatif pour un remboursement), date, mode, numéro de reçu, utilisateur, annulé (date, motif, auteur).
 - `rappels` : id, type, cible, échéance d'envoi, canal, statut, modèle.
 - `modeles_messages` : clé, FR / EN / AR.
 - `journal` : qui a fait quoi, quand (traçabilité des encaissements et modifications de résultats).
@@ -132,7 +138,7 @@ PWA complète (manifest, `sw.js`, `icon-512.png`) puis habillage **Trusted Web A
 
 ## 9. Protection des données et sécurité
 
-Données personnelles sensibles (identité, certificat médical, photos) : accès par rôle, fichiers hors dossier public (servis par script contrôlé), liens candidat à jeton aléatoire révocable, journal d'accès, sauvegarde quotidienne, export et suppression sur demande de l'auto-école. Conformité à la loi algérienne de protection des données personnelles **[À CONFIRMER auprès du propriétaire]**.
+Données personnelles sensibles (identité, certificat médical, photos) : accès par rôle, fichiers hors dossier public (servis par script contrôlé), liens candidat à jeton aléatoire révocable, journal d'accès, sauvegarde quotidienne, export et suppression sur demande de l'auto-école. Reçus et documents imprimables en arabe : rendu de droite à gauche et police arabe à vérifier dès la maquette. Conformité à la loi algérienne de protection des données personnelles **[À CONFIRMER auprès du propriétaire]**.
 
 ## 10. Plan de réalisation (après accord)
 
@@ -158,3 +164,5 @@ Aucun développement lourd avant l'accord du propriétaire sur ce cahier et la m
 8. Android : TWA seule, publication sur Google Play (compte développeur à votre nom) ou installation directe ?
 9. Autoriser-vous la lecture de `lib` et de Mahd dans cette session pour confirmer les briques réutilisables (§6) ?
 10. Ordre de passage : démarrer par la maquette dès Jard, Nadi, Sila et Madar livrées, ou plus tôt ?
+11. Une auto-école cliente peut-elle avoir plusieurs agences (succursales) à gérer dans un même compte ?
+12. Reprise de l'existant : la saisie manuelle suffit-elle, ou faut-il un import CSV dès la v1 ?
