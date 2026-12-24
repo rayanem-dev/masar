@@ -1,0 +1,1 @@
+Références fournies par la session JawlaDev (24/12) : contrats Naïm, console JawlaDev, sauvegardes multisites ; mahd/ = extraits (console éditeur, multisite, licences) comme MODELE à adapter ; pompa-android/ = modèle Android validé. basdepage, boutoninstaller, hebergement/ : dans le dépôt rayanem-dev/lib (a cloner), copiés tels quels. Aucune clé ni secret.
