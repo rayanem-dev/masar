@@ -1,0 +1,19 @@
+Masar: management for your driving school
+
+Hello,
+
+Candidates, schedule, exams and payments in one place.
+
+• Candidates and documents : Complete file, missing documents flagged.
+• Conflict-free schedule : An instructor, vehicle or candidate is never double-booked.
+• Theory and exams : Groups, attendance, results and attempts.
+• Instalment payments : Schedule, numbered receipts and visible arrears.
+• Reminders : Ready-made WhatsApp, SMS or email messages.
+• Candidate link : Each candidate follows their progress with a QR code.
+• Three languages : French, English and Arabic, on computer and phone.
+
+Request your free trial on jawladev.com.
+https://masar.jawladev.com/
+
+Kind regards,
+JawlaDev — masar@jawladev.com

@@ -1,0 +1,45 @@
+# Publication de masar.jawladev.com. Lancement MANUEL seulement (rien n'est publié sans l'accord du propriétaire).
+# Secrets : FTP_USERNAME, FTP_PASSWORD, DB_HOST, DB_NAME, DB_USER, DB_PASS, INSTALL_KEY, JAWLA_ADMIN_KEY, BACKUP_KEY,
+# et pour le premier compte de la console : EDITEUR_LOGIN, EDITEUR_PASSWORD (12 caractères au moins). Variable : FTP_DIR.
+name: Publier masar.jawladev.com (FTPS)
+on: workflow_dispatch
+permissions: { contents: read }
+concurrency: { group: ftp-deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le dossier de destination
+        env: { FTP_DIR: '${{ vars.FTP_DIR }}' }
+        run: '[ -n "$FTP_DIR" ] || { echo "::error::La variable FTP_DIR est vide"; exit 1; }'
+      - uses: actions/checkout@v4
+      - name: Configuration (secrets)
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+          INSTALL_KEY: ${{ secrets.INSTALL_KEY }}
+          JAWLA_ADMIN_KEY: ${{ secrets.JAWLA_ADMIN_KEY }}
+          BACKUP_KEY: ${{ secrets.BACKUP_KEY }}
+        run: php outils/config.php
+      - name: Sauvegarde avant publication (sans effet au tout premier envoi)
+        env: { K: '${{ secrets.INSTALL_KEY }}' }
+        run: |
+          code=$(curl -s -o sortie.txt -w '%{http_code}' --data-urlencode "cle=$K" https://masar.jawladev.com/cron.php || true)
+          cat sortie.txt || true
+          case "$code" in 200|404|000) ;; *) echo "::error::Sauvegarde impossible ($code)"; exit 1;; esac
+      - name: Envoyer sur l'hébergement
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ftps2.fi.cloudlogin.co
+          protocol: ftps
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./web/
+          server-dir: ${{ vars.FTP_DIR }}
+          exclude: |
+            **/storage/**
+      - name: Installer ou mettre à jour la base
+        env: { K: '${{ secrets.INSTALL_KEY }}', L: '${{ secrets.EDITEUR_LOGIN }}', P: '${{ secrets.EDITEUR_PASSWORD }}' }
+        run: curl -sf --data-urlencode "cle=$K" --data-urlencode "editeur=$L" --data-urlencode "mot_de_passe=$P" https://masar.jawladev.com/installer.php

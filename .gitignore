@@ -1,0 +1,5 @@
+web/config.php
+web/storage/
+*.keystore
+*.jks
+node_modules/

@@ -1,0 +1,19 @@
+Masar : la gestion de votre auto-école
+
+Bonjour,
+
+Candidats, planning, examens et paiements au même endroit.
+
+• Candidats et dossiers : Fiche complète, pièces manquantes signalées.
+• Planning sans conflit : Un moniteur, un véhicule et un candidat ne sont jamais réservés deux fois.
+• Code et examens : Groupes, présences, résultats et tentatives.
+• Paiements par tranches : Échéancier, reçus numérotés et retards visibles.
+• Rappels : Messages WhatsApp, SMS ou e-mail prérédigés.
+• Lien candidat : Chaque candidat suit son parcours par QR code.
+• Trois langues : Français, anglais et arabe, sur ordinateur et téléphone.
+
+Demandez votre évaluation gratuite sur jawladev.com.
+https://masar.jawladev.com/
+
+Cordialement,
+JawlaDev — masar@jawladev.com

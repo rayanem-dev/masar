@@ -11,3 +11,7 @@ Répondre et écrire les commits en français. Interface en français (source), 
 
 ## Première tâche (cadrage, sans code)
 Écris `docs/CAHIER-DES-CHARGES.md` : métiers de l'auto-école en Algérie (candidats, dossiers, cours de code et de conduite, planning moniteurs / véhicules, examens code / créneau / conduite, paiements par tranches, rappels, documents), profils (gérant, secrétaire, moniteur, candidat via lien / QR), écrans, modèle de données, ce qui se réutilise de `lib` et de Mahd (agenda, abonnements, rappels, paiements, QR), version Android (TWA). Puis envoie-moi un résumé en 15 lignes avec tes questions au propriétaire.
+
+## État (26/12)
+Développement autorisé par le propriétaire le 26/12. Application dans `web/` (voir `README.md`). Règles métier algériennes (catégories, heures, épreuves, pièces) encore à confirmer : elles restent modifiables dans les réglages. Aucun tarif par défaut.
+Version unique `AAAA.MM.JJ.n` (`web/version.json`) ; tests avant chaque livraison : `tests/`.

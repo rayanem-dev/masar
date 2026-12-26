@@ -1,0 +1,26 @@
+Options -Indexes
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteRule ^jawla-admin/v1/ jawla-admin.php [L]
+RewriteRule ^(inc|storage)(/|$) - [F,L]
+RewriteRule ^config\.php$ - [F,L]
+
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|sw\.js|version\.json|manifest\.json|nouveautes\.json|naim-kb\.json|app\.js|traductions\.js|app\.css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "^(version\.json|icon-512\.png)$">
+    Header set Access-Control-Allow-Origin "https://jawladev.com"
+  </FilesMatch>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://naim.jawladev.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+</IfModule>
+
+<FilesMatch "(^\.|\.(md|yml|yaml|sh|log|bak|sql|lock|env|map|msr)$)">
+  Require all denied
+</FilesMatch>
