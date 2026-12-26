@@ -43,11 +43,11 @@ function installer_espace(int $id): void { foreach (TABLES as $t => $c) creer_ta
 function valeurs_depart(string $nom): void
 {
     $r = ['ecole_nom' => $nom, 'ecole_adresse' => '', 'ecole_telephone' => '', 'duree_lecon' => '60',
-        'pieces' => "Pièce d'identité\nExtrait de naissance\nCertificat médical\nPhotos d'identité\nCarte de groupe sanguin",
-        'msg_lecon' => "Bonjour {nom}, rappel : leçon de conduite le {date}. {ecole}",
-        'msg_examen' => "Bonjour {nom}, rappel : examen ({type}) le {date}. {ecole}",
-        'msg_echeance' => "Bonjour {nom}, une échéance de {montant} est en retard. {ecole}",
-        'msg_piece' => "Bonjour {nom}, il manque à votre dossier : {piece}. {ecole}"];
+        'pieces' => "Pièce d'identité / وثيقة الهوية\nExtrait de naissance / شهادة الميلاد\nCertificat médical / الشهادة الطبية\nPhotos d'identité / صور شمسية\nCarte de groupe sanguin / بطاقة فصيلة الدم",
+        'msg_lecon' => "Bonjour {nom}, rappel : leçon de conduite le {date}.\nمرحبا {nom}، تذكير بدرس السياقة يوم {date}.\n{ecole}",
+        'msg_examen' => "Bonjour {nom}, rappel : examen le {date}.\nمرحبا {nom}، تذكير بالامتحان يوم {date}.\n{ecole}",
+        'msg_echeance' => "Bonjour {nom}, une échéance de {montant} est en retard.\nمرحبا {nom}، لديك قسط متأخر بمبلغ {montant}.\n{ecole}",
+        'msg_piece' => "Bonjour {nom}, il manque à votre dossier : {piece}.\nمرحبا {nom}، ينقص ملفك: {piece}.\n{ecole}"];
     foreach ($r as $k => $v) inserer('reglages', ['cle' => $k, 'valeur' => $v]);
     foreach ([['A', 'Moto', 'Motorcycle', 'دراجة نارية', 0], ['B', 'Voiture', 'Car', 'سيارة', 1], ['C', 'Poids lourd', 'Truck', 'شاحنة', 0],
         ['D', 'Transport de personnes', 'Bus', 'نقل الأشخاص', 0], ['E', 'Remorque', 'Trailer', 'مقطورة', 0]] as [$code, $fr, $en, $ar, $actif])

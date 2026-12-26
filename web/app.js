@@ -9,6 +9,7 @@ const ltr = (s) => `<bdi dir="ltr">${esc(s)}</bdi>`;
 const da = (c) => `<bdi>${(Number(c || 0) / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} ${T('DA')}</bdi>`;
 const dj = (d) => (d ? ltr(String(d).slice(8, 10) + '/' + String(d).slice(5, 7) + '/' + String(d).slice(0, 4)) : '');
 const dh = (d) => ltr(`${d.slice(8, 10)}/${d.slice(5, 7)} ${d.slice(11, 16)}`);
+const creneau = (a, b) => ltr(`${a.slice(8, 10)}/${a.slice(5, 7)} ${a.slice(11, 16)}–${b.slice(11, 16)}`);   // d'un seul bloc : lisible aussi en arabe
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const e = (c, t) => `<span class="e ${c}">${t}</span>`;
 const li = (a, b = '', fin = '') => `<div class="l"><div>${a}<div class="d">${b}</div></div><div class="act">${fin}</div></div>`;
@@ -119,7 +120,7 @@ const nomJour = (d) => new Intl.DateTimeFormat({ fr: 'fr-DZ', en: 'en-GB', ar: '
 const lienExamen = (x) => `${T(TYPES[x.type])} · ${dj(x.date_examen)}${x.heure ? ' ' + ltr(x.heure) : ''}`;
 const etatExamen = (r) => e(r === 'admis' ? 'ok' : r === 'attente' ? 'al' : 'no', T(RESULTATS[r]));
 function ligneLecon(l) {
-  return li(`${dh(l.debut)}–${ltr(l.fin.slice(11, 16))} · ${nomC(l.candidat_id)}`, `${nomM(l.moniteur_id)} · ${nomV(l.vehicule_id)}${l.observation ? ' · ' + esc(l.observation) : ''}`,
+  return li(`${creneau(l.debut, l.fin)} · ${nomC(l.candidat_id)}`, `${nomM(l.moniteur_id)} · ${nomV(l.vehicule_id)}${l.observation ? ' · ' + esc(l.observation) : ''}`,
     e(l.statut === 'faite' ? 'ok' : l.statut === 'planifiee' ? 'al' : 'no', T(LECONS[l.statut])) + (gs() ? boutonsLigne('lecons', 'Leçon', l)
       : bouton(T('Modifier'), () => formulaire(T('Leçon'), [['statut', 'Statut', 'select', opts(LECONS)], ['observation', 'Observation', 'textarea']], l, (d) => api('enregistrer', { entite: 'lecons', id: l.id, ...d })), 's')));
 }
@@ -182,7 +183,7 @@ const ECRANS = {
     return `<div class="row">${gs() ? bouton(T('Nouvelle leçon'), nouvelle, 'p') + bouton(T('Indisponibilité'), () => editer('indispos', 'Indisponibilité')) : ''}${bouton(T('Semaine précédente'), () => deplacer(-7))}${bouton(T('Cette semaine'), () => { semaine.debut = null; return rendre(); })}${bouton(T('Semaine suivante'), () => deplacer(7))}</div>`
       + (gs() ? `<div class="row">${sel('fm', T('Tous les moniteurs'), choix.moniteurs(), semaine.moniteur)}${sel('fv', T('Tous les véhicules'), choix.vehicules(), semaine.vehicule)}</div>` : '')
       + jours.map((j) => carte(esc(nomJour(j)), liste(tout.filter((x) => x.debut.startsWith(iso(j))).map((x) => (x.groupe_id
-        ? li(`${dh(x.debut)}–${ltr(x.fin.slice(11, 16))} · ${esc(parId('groupes', x.groupe_id)?.nom)}`, `${T('Code')}${x.theme ? ' · ' + esc(x.theme) : ''}${x.salle ? ' · ' + esc(x.salle) : ''}`, bouton(T('Présences'), () => presences(x.id), 's'))
+        ? li(`${creneau(x.debut, x.fin)} · ${esc(parId('groupes', x.groupe_id)?.nom)}`, `${T('Code')}${x.theme ? ' · ' + esc(x.theme) : ''}${x.salle ? ' · ' + esc(x.salle) : ''}`, bouton(T('Présences'), () => presences(x.id), 's'))
         : ligneLecon(x)))))).join('');
   }, apres() { for (const [id, k] of [['fm', 'moniteur'], ['fv', 'vehicule']]) { const n = $('#' + id); if (n) n.onchange = () => { semaine[k] = n.value; rendre(); }; } } },
   code: { titre: 'Code', roles: ['gerant', 'secretaire', 'moniteur'], async rendu() {
@@ -356,7 +357,7 @@ function changerLangue(code) {
   window.BoutonInstaller.maj({ langue });
   window.ThemeDynamique?.maj({ langue });
   $('#toast').hidden = true;
-  window.BasDePage.maj({});
+  window.BasDePage.maj({ copyright: T('© 2026 JawlaDev — Tous droits réservés') });
   rendre();
 }
 fetch('version.json', { cache: 'no-cache' }).then((r) => r.json()).then(({ version }) => {

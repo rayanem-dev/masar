@@ -15,7 +15,7 @@ const T = {
 };
 const page = (l, titre, corps, css = '') => `<!doctype html><html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titre}</title><style>body{font:14px/1.5 system-ui,Tahoma,sans-serif;color:#112a43;max-width:800px;margin:0 auto;padding:24px}h1,h2{color:#0673b5;line-height:1.25}img{max-width:100%}.t{text-align:center}section{break-inside:avoid}@media print{body{padding:0}}${css}</style>${corps}</html>`;
 const logo = `<img src="${LOGO}" width="140" alt="Masar">`;
-const contact = (d) => `<p class="t"><img src="${QR}" width="140" alt="QR"><br><a href="${ADRESSE}">${ADRESSE}</a><br>masar@jawladev.com</p><p class="t"><b>${d.essai}</b><br>${d.essaiTxt}</p>`;
+const contact = (d) => `<p class="t"><img src="${QR}" width="140" alt="QR"><br><a href="${ADRESSE}" dir="ltr">${ADRESSE}</a><br>masar@jawladev.com</p><p class="t"><b>${d.essai}</b><br>${d.essaiTxt}</p>`;
 for (const [l, d] of Object.entries(T)) {
   const points = d.points.map(([a, b]) => `<section><h2>${a}</h2><p>${b}</p></section>`).join('');
   const ecrire = (n, c) => fs.writeFileSync(`${R}/kit/${n}-${l}.html`, c);
